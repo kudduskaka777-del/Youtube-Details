@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YouTube Details</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,"Segoe UI",sans-serif;color:#e8eefc;min-height:100vh;padding:10px;
+background:radial-gradient(600px 400px at 15% -10%,#123a7a 0%,transparent 55%),radial-gradient(500px 350px at 110% 0%,#0b2a5b 0%,transparent 50%),linear-gradient(150deg,#020617 0%,#071633 55%,#0a1f44 100%)}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.logo{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;flex:none;
+background:linear-gradient(135deg,#ff0033,#ff5e3a 55%,#ffb03a);box-shadow:0 8px 20px rgba(255,40,60,.35)}
+h1{font-size:20px;background:linear-gradient(90deg,#ffffff,#7dd3fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver{background:linear-gradient(90deg,#f97316,#ea580c);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;vertical-align:middle}
+.sub{color:#a8bddf;font-size:11.5px;margin-top:2px}
+.pastebox{border-radius:18px;padding:3px;background:linear-gradient(90deg,#f97316,#ffb020,#f97316,#ea580c,#f97316);
+background-size:300% 100%;animation:slide 6s linear infinite;box-shadow:0 0 0 2px rgba(249,115,22,.35),0 14px 42px rgba(249,115,22,.45)}
+@keyframes slide{to{background-position:300% 0}}
+.pasteinner{background:linear-gradient(160deg,#0b1e42,#050d24);border-radius:15px;padding:12px}
+#link{width:100%;font-size:15px;padding:13px 14px;border:2px solid #f97316;border-radius:12px;outline:none;background:#020617;color:#fff;box-shadow:inset 0 0 18px rgba(249,115,22,.18)}
+#link:focus{border-color:#ffb020;box-shadow:0 0 0 4px rgba(249,115,22,.35)}
+.row{display:flex;gap:8px;margin-top:9px}
+button{border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:12px 14px;font-size:14px;color:#fff}
+button:active{transform:scale(.97)}
+.btn-paste{flex:1;background:linear-gradient(135deg,#06b6d4,#2563eb);box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.btn-go{flex:1.4;background:linear-gradient(135deg,#ff0033,#ff5e3a);box-shadow:0 6px 16px rgba(255,40,60,.4);font-size:15px}
+.btn-copy{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);padding:6px 11px;font-size:12px;border-radius:9px}
+.btn-dl{background:linear-gradient(135deg,#0369a1,#0284c7);padding:8px 12px;font-size:12px;border-radius:9px}
+.btn-all{background:linear-gradient(135deg,#f97316,#ea580c);padding:8px 14px;font-size:13px}
+.btn-edit{background:linear-gradient(135deg,#f97316,#ea580c);padding:6px 11px;font-size:12px;border-radius:9px}
+.btn-reset{background:#0c2148;border:1px solid #2563eb;padding:6px 11px;font-size:12px;border-radius:9px}
+.hint{font-size:11.5px;color:#9db4d8;margin-top:8px;line-height:1.5}
+#detect{font-weight:800;color:#ffb020}
+#status{margin:12px 2px;font-size:13.5px;font-weight:600;color:#7dd3fc;min-height:18px}
+.err{color:#f87171!important}
+.card{background:linear-gradient(160deg,#0c2148,#060f2a);border-radius:16px;padding:13px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);border:1px solid #1e3a6e;border-top:5px solid #1e3a6e}
+.card.red{border-top-color:#f97316}.card.purple{border-top-color:#2563eb}.card.blue{border-top-color:#38bdf8}
+.card.green{border-top-color:#0ea5e9}.card.amber{border-top-color:#f97316}.card.pink{border-top-color:#1d4ed8}
+.card h2{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#312e81;font-weight:800;font-size:11.5px;padding:6px 10px;border-radius:99px;border:2px solid rgba(255,255,255,.8)}
+.badge.sub{background:linear-gradient(135deg,#ff0033,#ff5e3a);color:#fff}
+.badge.views{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
+.badge.videos{background:linear-gradient(135deg,#1e40af,#0ea5e9);color:#fff}
+.badge.cat{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}
+.statline{padding:9px}
+.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ministat{min-width:0;border-radius:12px;padding:7px 4px;color:#fff;text-align:center;position:relative;overflow:hidden;border:1.5px solid rgba(255,255,255,.55)}
+.ministat:before{content:'';position:absolute;right:-12px;top:-12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.20)}
+.ministat .ico{width:27px;height:27px;margin:0 auto 3px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;position:relative;z-index:1}
+.ministat .l{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ministat .v{font-size:11.5px;line-height:1.2;font-weight:900;margin-top:2px;overflow-wrap:anywhere}
+.ministat .v.small{font-size:9.5px}
+.s1{background:linear-gradient(135deg,#f97316,#c2410c)}.s2{background:linear-gradient(135deg,#7c2d12,#ea580c)}
+.s3{background:linear-gradient(135deg,#1d4ed8,#0284c7)}.s4{background:linear-gradient(135deg,#0c4a6e,#0369a1)}
+.s5{background:linear-gradient(135deg,#172554,#1e40af)}.s6{background:linear-gradient(135deg,#111827,#1e3a8a)}
+.kv{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:7px 9px;align-items:center;font-size:13px}
+.kv .k{font-weight:700;color:#7dd3fc}.kv .v{word-break:break-word}
+.tag{display:inline-block;background:linear-gradient(135deg,#0c2148,#123a7a);border:1px solid #2563eb;color:#bfdbfe;
+padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;margin:0 5px 6px 0}
+.thumbhero{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#020617;border:1px solid #1e3a6e;border-radius:13px;margin-bottom:10px}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.thumb{border-radius:12px;overflow:hidden;background:#060f2a;border:1px solid #1e3a6e}
+.thumb img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#111}
+.thumb .tb{padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:700}
+.headflex{display:flex;gap:12px;align-items:center}
+.avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #f97316;flex:none}
+.banner{width:100%;border-radius:13px;margin-bottom:12px;max-height:130px;object-fit:cover}
+.bigtitle{font-size:19px;font-weight:800;line-height:1.3;word-break:break-word}
+.titlebox{background:linear-gradient(135deg,#020617,#0a2a63 55%,#123a7a);border:1px solid #2563eb}
+.tlabel{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.92;margin-bottom:7px}
+.muted{color:#9db4d8;font-size:12.5px;margin-top:3px;word-break:break-word}
+.editarea{white-space:pre-wrap;overflow-wrap:break-word;tab-size:4;width:100%;background:#020617;border:1px solid #1e3a6e;color:#dbeafe;border-radius:12px;padding:12px;font:13.5px/1.6 system-ui,sans-serif;resize:none;outline:none}
+.editarea:focus{border-color:#f97316}
+.editarea.title{font-size:19px;font-weight:800;line-height:1.35;color:#fff;background:rgba(2,6,23,.55);border-color:#2563eb}
+.editarea.kw{color:#ffedd5;border-color:#f97316;line-height:1.75}
+.editbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.edited{font-size:11px;font-weight:800;color:#ffb020;display:none}
+.chantop{background:linear-gradient(135deg,#000,#071633 50%,#0c2d66);border:1px solid #2563eb}
+.catnote{color:rgba(255,255,255,.88);font-size:11.5px;margin-top:6px;line-height:1.5}
+.latest a{display:block;padding:9px 10px;border-radius:10px;color:#e8eefc;text-decoration:none;font-size:13px;border-bottom:1px solid #12294f}
+/* Recent: thin one-line rows — video = title only, channel = channel name only */
+#recent{margin-bottom:12px}
+#recent h2{font-size:13px;color:#7dd3fc;margin:2px 2px 7px}
+.histrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:rgba(6,15,42,.85);
+border:1px solid #1e3a6e;border-radius:10px;padding:7px 10px;margin-bottom:5px;font-size:13px;font-weight:600;color:#e8eefc}
+.histrow .ic{flex:none;font-size:13px}
+.histrow .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.histrow .x{flex:none;color:#5b7bb3;font-size:15px;padding:0 2px}
+.clearhist{background:none;color:#5b7bb3;font-size:11.5px;padding:3px 2px;font-weight:700}
+.empty{border:1px dashed #1e3a6e;border-radius:16px;padding:34px 18px;text-align:center;color:#9db4d8;font-size:13.5px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);color:#fff;font-weight:700;font-size:13px;
+background:linear-gradient(135deg,#f97316,#ea580c);padding:11px 20px;border-radius:99px;box-shadow:0 12px 30px rgba(249,115,22,.45);
+transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#apikey{width:100%;font-size:14px;padding:12px;border:2px solid #2563eb;border-radius:12px;outline:none;background:#020617;color:#fff}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style></head><body>
+<header><div class="logo">▶</div><div style="flex:1;min-width:0">
+<h1>YouTube Details <span class="ver">v2026.12.30.1</span></h1>
+<div class="sub">Paste a channel or video link — full details, thumbnail download, 1-click copy</div>
+</div><button class="btn-paste" style="flex:none;padding:10px 13px" onclick="toggleSettings()">⚙ API Key</button></header>
+
+<div class="card purple" id="settings" style="display:none">
+<h2>⚙ Settings — YouTube Data API v3 Key</h2>
+<div class="hint" style="margin:0 0 10px">Add your API key once and it will work for a <b>lifetime</b> — exact video category, exact channel stats and channel keywords. The key stays only on this phone. The app also works with public data without a key.</div>
+<input id="apikey" type="password" placeholder="Paste your AIza... API key" autocomplete="off">
+<div class="row"><button class="btn-go" onclick="saveKey()">💾 Save Key</button>
+<button class="btn-paste" onclick="testKey()">🧪 Test Key</button>
+<button class="btn-reset" style="flex:.7" onclick="removeKey()">🗑 Remove</button></div>
+<div class="hint" id="keystatus"></div></div>
+
+<div class="pastebox"><div class="pasteinner">
+<input id="link" placeholder="📋 Paste a YouTube channel / video link here..." autocomplete="off" autocapitalize="none">
+<div class="row"><button class="btn-paste" onclick="pasteLink()">📋 Paste</button>
+<button class="btn-go" onclick="go()">🔍 View Details</button></div>
+<div class="hint"><span id="detect"></span>youtube.com/@channelname • youtube.com/watch?v=... • youtu.be/...</div>
+</div></div>
+
+<div id="status"></div>
+<div id="recent"></div>
+<div id="out"><div class="empty">📋 Paste a channel or video link above —<br>full details will show here.</div></div>
+<div class="toast" id="toast">✅ Copied!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let DATA=null;
+const BR=(typeof Android!=='undefined')?Android:null;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* ---------- native bridge fetch (no CORS) ---------- */
+let _fid=0;const _fcb={};
+window.__fetchCb=(id,ok,body)=>{const f=_fcb[id];delete _fcb[id];if(f)ok?f.res(body):f.rej(new Error(body||'Network error'))};
+function xfetch(url){
+  if(BR&&BR.fetch)return new Promise((res,rej)=>{const id='f'+(++_fid);_fcb[id]={res,rej};BR.fetch(id,url);
+    setTimeout(()=>{if(_fcb[id]){delete _fcb[id];rej(new Error('Request timed out — check your internet'))}},45000)});
+  return fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()});
+}
+function copyText(t){t=t||'';
+  if(BR&&BR.copy){BR.copy(t);showToast();return}
+  navigator.clipboard.writeText(t).then(showToast).catch(()=>showToast('❌ Copy failed'))}
+function showToast(msg,ms){const t=$('toast');t.textContent=msg||'✅ Copied!';t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||1600)}
+function downloadFile(url,name){
+  if(BR&&BR.download){BR.download(url,name);showToast('⬇ Downloading to Downloads...',2500);return}
+  const a=document.createElement('a');a.href=url;a.download=name;a.target='_blank';a.click();showToast('⬇ Download started',2500)}
+async function pasteLink(){
+  let t='';
+  if(BR&&BR.paste){try{t=BR.paste()}catch(e){}}
+  if(!t){try{t=await navigator.clipboard.readText()}catch(e){}}
+  if(t&&t.trim()){$('link').value=t.trim();detect();go();return}
+  $('link').focus();setStatus('Clipboard is empty — paste the link manually',true)}
+function detectLink(raw){
+  const s=String(raw||'').trim();let m;
+  if(m=s.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/))
+    return{kind:'video',id:m[1],norm:'https://www.youtube.com/watch?v='+m[1]};
+  if(m=s.match(/youtube\.com\/channel\/(UC[A-Za-z0-9_-]{22})/))
+    return{kind:'channel',id:m[1],norm:'https://www.youtube.com/channel/'+m[1]};
+  if(m=s.match(/youtube\.com\/(@[A-Za-z0-9._-]+)/))
+    return{kind:'channel',id:m[1],norm:'https://www.youtube.com/'+m[1]};
+  if(m=s.match(/youtube\.com\/(?:c\/|user\/)([A-Za-z0-9._-]+)/))
+    return{kind:'channel',id:m[1],norm:'https://www.youtube.com/c/'+m[1]};
+  if(/^UC[A-Za-z0-9_-]{22}$/.test(s))return{kind:'channel',id:s,norm:'https://www.youtube.com/channel/'+s};
+  if(/^@[A-Za-z0-9._-]+$/.test(s))return{kind:'channel',id:s,norm:'https://www.youtube.com/'+s};
+  if(/^[A-Za-z0-9_-]{11}$/.test(s))return{kind:'video',id:s,norm:'https://www.youtube.com/watch?v='+s};
+  return null}
+function detect(){const d=detectLink($('link').value);
+  $('detect').textContent=d?(d.kind==='video'?'🎬 Video link detected • ':'📺 Channel link detected • '):''}
+$('link').addEventListener('input',detect);
+$('link').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+function setStatus(m,err){$('status').innerHTML=m;$('status').className=err?'err':''}
+window.__openLink=l=>{$('link').value=l;detect();go()};
+</script>
+<script>
+/* ---------- helpers ---------- */
+const CATS={'1':'Film & Animation','2':'Autos & Vehicles','10':'Music','15':'Pets & Animals','17':'Sports','19':'Travel & Events','20':'Gaming','22':'People & Blogs','23':'Comedy','24':'Entertainment','25':'News & Politics','26':'Howto & Style','27':'Education','28':'Science & Technology','29':'Nonprofits & Activism'};
+function fmtNum(n){n=+n||0;return n>0?n.toLocaleString('en-US'):''}
+function fmtDur(sec){sec=+sec||0;if(sec<=0)return'';const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60);
+  return h>0?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):m+':'+String(s).padStart(2,'0')}
+function fmtUpload(iso){if(!iso)return{dhaka:'',utc:'',date:''};const t=new Date(iso);if(isNaN(t))return{dhaka:'',utc:'',date:''};
+  const f=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(t);
+  return{dhaka:f('Asia/Dhaka')+' (Bangladesh time, UTC+6)',utc:f('UTC')+' (UTC)',
+    date:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'numeric',month:'short',year:'numeric'}).format(t)}}
+function rx(page,pat){const m=page.match(pat);return m?m[1]:''}
+function unescHtml(s){const t=document.createElement('textarea');t.innerHTML=s||'';return t.value}
+function jsonStr(s){try{return JSON.parse('"'+s+'"')}catch(e){return s}}
+/* extract balanced JSON object after a marker */
+function extractJSON(page,marker){
+  let i=page.indexOf(marker);if(i<0)return null;i=page.indexOf('{',i);if(i<0)return null;
+  let depth=0,inStr=false,esc2=false;
+  for(let j=i;j<page.length;j++){const c=page[j];
+    if(inStr){if(esc2)esc2=false;else if(c==='\\')esc2=true;else if(c==='"')inStr=false}
+    else{if(c==='"')inStr=true;else if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0){
+      try{return JSON.parse(page.slice(i,j+1))}catch(e){return null}}}}}
+  return null}
+function deepFind(obj,key,depth){
+  if(!obj||typeof obj!=='object'||depth>14)return undefined;
+  if(key in obj)return obj[key];
+  for(const k in obj){const v=deepFind(obj[k],key,depth+1);if(v!==undefined)return v}
+  return undefined}
+function parseShortNum(s){const m=String(s||'').replace(/,/g,'').match(/([\d.]+)\s*([KMB])?/);if(!m)return 0;
+  let n=parseFloat(m[1])||0;if(m[2]==='K')n*=1e3;if(m[2]==='M')n*=1e6;if(m[2]==='B')n*=1e9;return n}
+function getKey(){if(BR&&BR.getKey){try{return BR.getKey()||''}catch(e){}}return localStorage.getItem('apiKey')||''}
+function setKeyStore(k){if(BR&&BR.setKey){BR.setKey(k)}else localStorage.setItem('apiKey',k)}
+async function ytAPI(endpoint,params){
+  const key=getKey();if(!key)throw new Error('No API key');
+  params.key=key;const qs=new URLSearchParams(params).toString();
+  let txt;try{txt=await xfetch('https://www.googleapis.com/youtube/v3/'+endpoint+'?'+qs)}
+  catch(e){throw new Error('Invalid API key or today\'s quota is finished — check the key; quota resets tomorrow')}
+  return JSON.parse(txt)}
+/* channel keywords string from brandingSettings: quoted phrases + words */
+function parseChannelKeywords(s){
+  if(!s)return[];const out=[];const re=/"([^"]+)"|(\S+)/g;let m;
+  while((m=re.exec(s))){const v=(m[1]||m[2]||'').trim();if(v)out.push(v)}
+  return out}
+/* ---------- video ---------- */
+async function videoDetails(id,norm){
+  const page=await xfetch(norm);
+  const pr=extractJSON(page,'ytInitialPlayerResponse');
+  const vd=pr&&pr.videoDetails;
+  if(!vd)throw new Error('Could not load video details — check the link and make sure the video is public');
+  const mf=pr.microformat&&pr.microformat.playerMicroformatRenderer||{};
+  const up=fmtUpload(mf.publishDate||mf.uploadDate||'');
+  const thumbs=[['MaxRes (1280×720)','maxresdefault.jpg'],['SD (640×480)','sddefault.jpg'],
+    ['HQ (480×360)','hqdefault.jpg'],['MQ (320×180)','mqdefault.jpg'],['Small (120×90)','default.jpg']]
+    .map(t=>({name:t[0],url:'https://i.ytimg.com/vi/'+id+'/'+t[1]}));
+  let likes=rx(page,/"likeCount":"?([\d,]+)"?/);
+  let comments='';
+  const cm=rx(page,/"commentCount":\{"simpleText":"([\d,]+)"/);if(cm)comments=cm;
+  const d={ok:true,kind:'video',videoId:id,url:norm,title:vd.title||'',channel:vd.author||'',
+    channelId:vd.channelId||'',handle:'',channelUrl:vd.channelId?'https://www.youtube.com/channel/'+vd.channelId:'',
+    avatar:'',subscribers:'',views:fmtNum(vd.viewCount),likes:likes?fmtNum(likes.replace(/,/g,'')):'',
+    comments:comments?fmtNum(comments.replace(/,/g,'')):'',
+    uploadDate:up.date,uploadDateTime:up.dhaka,uploadDateTimeUTC:up.utc,
+    duration:fmtDur(vd.lengthSeconds),category:mf.category||'',
+    categorySource:mf.category?'From the video\'s public page':'',
+    description:vd.shortDescription||'',tags:vd.keywords||[],
+    language:'',isLive:!!vd.isLiveContent,wasLive:false,thumbnails:thumbs,apiUsed:false,apiNote:''};
+  /* channel subs/avatar/handle (best effort) */
+  try{
+    const cp=await xfetch(d.channelUrl+'/about');
+    d.subscribers=rx(cp,/"subscriberCountText":"([^"]*)"/).replace(/\s*subscribers?$/i,'');
+    d.avatar=unescHtml(rx(cp,/property="og:image" content="([^"]*)"/));
+    d.handle=rx(cp,/"vanityChannelUrl":"https?:\/\/www\.youtube\.com\/(@[A-Za-z0-9._-]+)"/);
+  }catch(e){}
+  if(getKey()){
+    try{
+      const r=await ytAPI('videos',{part:'snippet,statistics',id});
+      const it=(r.items||[])[0];
+      if(it){const sn=it.snippet||{},st=it.statistics||{};
+        if(CATS[sn.categoryId]){d.category=CATS[sn.categoryId];
+          d.categorySource='YouTube Data API v3 (exact categoryId '+sn.categoryId+')'}
+        if(sn.title)d.title=sn.title;
+        if(sn.description!==undefined)d.description=sn.description;
+        if(sn.tags&&sn.tags.length)d.tags=sn.tags;
+        if(st.viewCount)d.views=fmtNum(st.viewCount);
+        if(st.likeCount)d.likes=fmtNum(st.likeCount);
+        if(st.commentCount)d.comments=fmtNum(st.commentCount);
+        if(sn.publishedAt){const u=fmtUpload(sn.publishedAt);
+          d.uploadDateTime=u.dhaka;d.uploadDateTimeUTC=u.utc;d.uploadDate=u.date}
+        d.apiUsed=true;
+        if(sn.channelId){d.channelId=sn.channelId;await enrichChannelStats(d,sn.channelId)}
+      }
+    }catch(e){d.apiNote=e.message+' — showing public data'}
+  }
+  return d}
+async function enrichChannelStats(d,cid){
+  const r=await ytAPI('channels',{part:'snippet,statistics,brandingSettings',id:cid});
+  const it=(r.items||[])[0];if(!it)return;
+  const sn=it.snippet||{},st=it.statistics||{};
+  if(st.subscriberCount&&!st.hiddenSubscriberCount)d.subscribers=fmtNum(st.subscriberCount);
+  if(st.viewCount)d.totalViews=fmtNum(st.viewCount)+' views';
+  if(st.videoCount)d.videoCount=fmtNum(st.videoCount)+' videos';
+  if(sn.customUrl)d.handle=sn.customUrl;
+  if(sn.country)d.country=sn.country;
+  if(sn.publishedAt)d.joined=fmtUpload(sn.publishedAt).date;
+  const th=sn.thumbnails&&sn.thumbnails.high;if(th&&th.url)d.avatar=th.url;
+  const br=it.brandingSettings||{};
+  if(br.image&&br.image.bannerExternalUrl)
+    d.banner=br.image.bannerExternalUrl+'=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj';
+  if(br.channel&&br.channel.keywords)d.channelKeywords=parseChannelKeywords(br.channel.keywords);
+  d.apiUsed=true}
+/* ---------- channel ---------- */
+async function latestVideos(norm){
+  try{
+    const page=await xfetch(norm.replace(/\/$/,'')+'/videos');
+    const out=[];const seen={};
+    const re=/"videoId":"([A-Za-z0-9_-]{11})"[\s\S]{0,600}?"title":\{"runs":\[\{"text":"((?:\\.|[^"\\])*)"/g;
+    let m;while((m=re.exec(page))&&out.length<10){
+      if(seen[m[1]])continue;seen[m[1]]=1;
+      out.push({id:m[1],title:jsonStr(m[2]),url:'https://www.youtube.com/watch?v='+m[1],views:'',duration:''})}
+    return out;
+  }catch(e){return[]}}
+async function channelCategory(latest){
+  const ids=latest.slice(0,3).map(v=>v.id);if(!ids.length)
+    return{cat:'Not available',note:'YouTube does not show a separate channel category publicly'};
+  if(getKey()){
+    try{const r=await ytAPI('videos',{part:'snippet',id:ids.join(',')});
+      const counts={};(r.items||[]).forEach(it=>{const n=CATS[(it.snippet||{}).categoryId];
+        if(n)counts[n]=(counts[n]||0)+1});
+      const best=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+      if(best)return{cat:best,note:'Based on the exact category of the latest videos (YouTube Data API v3) — YouTube does not show a separate channel category'};
+    }catch(e){}
+  }
+  const counts={};
+  for(const id of ids){
+    try{const p=await xfetch('https://www.youtube.com/watch?v='+id);
+      const c=rx(p,/"category":"([^"]+)"/);if(c)counts[c]=(counts[c]||0)+1}catch(e){}}
+  const best=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  if(best)return{cat:best,note:'Based on the category of the latest videos — YouTube does not show a separate channel category publicly'};
+  return{cat:'Not available',note:'YouTube does not show a separate channel category publicly'}}
+async function channelDetails(norm){
+  const page=await xfetch(norm.replace(/\/$/,'')+'/about');
+  const name=unescHtml(rx(page,/property="og:title" content="([^"]*)"/));
+  const chanID=rx(page,/"channelId":"(UC[A-Za-z0-9_-]{22})"/);
+  if(!name&&!chanID)throw new Error('Could not load channel details — check the link and make sure the channel is public');
+  const avatar=unescHtml(rx(page,/property="og:image" content="([^"]*)"/));
+  const handle=rx(page,/"vanityChannelUrl":"https?:\/\/www\.youtube\.com\/(@[A-Za-z0-9._-]+)"/);
+  const subs=rx(page,/"subscriberCountText":"([^"]*)"/);
+  const views=rx(page,/"viewCountText":"([0-9,]+ views)"/);
+  const videos=rx(page,/"videoCountText":"([^"]*)"/);
+  let joined=jsonStr(rx(page,/"joinedDateText":\{"content":"([^"]*)"/)).replace(/^Joined /,'');
+  const country=jsonStr(rx(page,/"country":"([^"]*)"/));
+  let desc=jsonStr(rx(page,/"aboutChannelViewModel":\{"description":"((?:\\.|[^"\\])*)"/));
+  if(!desc)desc=unescHtml(rx(page,/property="og:description" content="([^"]*)"/));
+  let banner='';const bm=page.match(/https:\/\/yt3\.googleusercontent\.com\/[^"\\]*fcrop[^"\\]*/g)||[];
+  bm.forEach(u=>{if(u.length>banner.length)banner=u});
+  /* channel keywords: og:video:tag metas on channel page = channel keywords */
+  let kw=[];const kre=/property="og:video:tag" content="([^"]*)"/g;let km;
+  while((km=kre.exec(page))){const v=unescHtml(km[1]).trim();if(v&&!kw.includes(v))kw.push(v)}
+  if(!kw.length){const mk=unescHtml(rx(page,/name="keywords" content="([^"]*)"/));
+    if(mk)kw=mk.split(',').map(s=>s.trim()).filter(Boolean)}
+  const subNum=parseShortNum(subs);
+  let monet='Cannot be confirmed (YouTube does not show this publicly)';const signals=[];
+  if(/memberships/i.test(page))signals.push('Memberships option available');
+  if(subNum>=1000)signals.push('1,000+ subscribers (may meet a YPP requirement)');
+  if(signals.length)monet='May be monetized — estimate only, not confirmed';
+  else if(subNum>0&&subNum<1000)monet='Likely not monetized (below 1,000 subscribers) — estimate only, not confirmed';
+  const latest=await latestVideos(norm);
+  const cc=await channelCategory(latest);
+  const d={ok:true,kind:'channel',name,handle,channelId:chanID,url:norm,
+    subscribers:subs.replace(/\s*subscribers?$/i,''),totalViews:views,videoCount:videos,
+    joined,country,category:cc.cat,categoryNote:cc.note,description:desc,avatar,banner,
+    monetization:monet,monetSignals:signals,latestVideos:latest,channelKeywords:kw,
+    joinedNote:'YouTube does not show the exact channel creation time publicly — only the date',
+    apiUsed:false,apiNote:''};
+  if(getKey()){
+    try{
+      let cid=chanID;
+      if(!cid&&handle){const r=await ytAPI('channels',{part:'id',forHandle:handle});
+        if(r.items&&r.items[0]){cid=r.items[0].id;d.channelId=cid}}
+      if(cid)await enrichChannelStats(d,cid);
+    }catch(e){d.apiNote=e.message+' — showing public data'}
+  }
+  return d}
+async function go(){
+  const u=$('link').value.trim();
+  if(!u){setStatus('Please add a link first 📋',true);return}
+  const det=detectLink(u);
+  if(!det){setStatus('❌ This is not a YouTube channel/video link',true);return}
+  setStatus('<span class="spin">⏳</span> Loading details... please wait');
+  try{
+    const d=det.kind==='video'?await videoDetails(det.id,det.norm):await channelDetails(det.norm);
+    DATA=d;setStatus('✅ Done! Full details are below');
+    recordHistory(det.norm,d);
+    $('out').innerHTML=d.kind==='video'?videoHTML(d):channelHTML(d);initEdit();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){setStatus('❌ '+esc(e.message||'Something went wrong'),true)}
+}
+</script>
+<script>
+/* ---------- render ---------- */
+function badge(cls,ico,l,v){return v?'<span class="badge '+cls+'">'+ico+' '+l+': '+esc(v)+'</span>':''}
+function miniStat(cls,ico,l,v,small){return v?'<div class="ministat '+cls+'"><div class="ico">'+ico+'</div><div class="l">'+l+'</div><div class="v'+(small?' small':'')+'">'+esc(v)+'</div></div>':''}
+function kv(k,v,copyVal){
+  if(!v)return'';
+  return '<div class="k">'+k+'</div><div class="v">'+esc(v)+'</div><div>'+
+    (copyVal!==undefined?'<button class="btn-copy" data-copy="'+esc(copyVal)+'">📋 Copy</button>':'')+'</div>'}
+function editBtns(id){return '<span class="editbtns"><span class="edited" id="edited-'+id+'">✏️ Edited</span>'+
+  '<button class="btn-edit" id="editbtn-'+id+'" onclick="toggleEdit(\''+id+'\')">✏️ Edit</button>'+
+  '<button class="btn-copy" onclick="copyText(editedVal(\''+id+'\'))">📋 Copy</button>'+
+  '<button class="btn-reset" onclick="resetEdit(\''+id+'\')">↩ Reset</button></span>'}
+function editedVal(id){const el=$('edit-'+id);if(!el)return'';
+  if(DATA&&DATA._orig&&el.dataset.baseline!==undefined&&el.value===el.dataset.baseline)return DATA._orig[id]||'';
+  return el.value}
+function autoGrow(el){if(!el)return;el.style.height='auto';
+  el.style.height=Math.min(Math.max(el.scrollHeight+4,parseInt(el.dataset.min||'0')),1400)+'px'}
+function toggleEdit(id){const el=$('edit-'+id),b=$('editbtn-'+id);if(!el)return;
+  if(el.readOnly){el.readOnly=false;el.focus();b.textContent='✅ Done'}
+  else{el.readOnly=true;b.textContent='✏️ Edit';autoGrow(el)}}
+function markEdited(id){const el=$('edit-'+id);autoGrow(el);
+  const m=$('edited-'+id);if(m)m.style.display=
+    (el.dataset.baseline!==undefined&&el.value!==el.dataset.baseline)?'inline':'none'}
+function resetEdit(id){const el=$('edit-'+id);if(!el||!DATA||!DATA._orig)return;
+  el.value=DATA._orig[id]||'';markEdited(id);showToast('↩ Reset done')}
+function initEdit(){document.querySelectorAll('.editarea').forEach(el=>{
+  const id=el.id.replace('edit-','');
+  if(DATA&&DATA._orig&&DATA._orig[id]!==undefined)el.value=DATA._orig[id];
+  el.dataset.baseline=el.value;autoGrow(el);
+  el.addEventListener('input',()=>markEdited(id))});
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy))}
+function videoHTML(d){
+  d._orig={title:d.title||'',description:d.description||'',keywords:(d.tags||[]).join(', ')};
+  const th=(d.thumbnails||[]).map((t,i)=>'<div class="thumb"><img src="'+esc(t.url)+'" onerror="this.parentNode.style.display=\'none\'">'+
+    '<div class="tb"><span>'+esc(t.name)+'</span><button class="btn-dl" onclick="downloadFile(\''+esc(t.url)+'\',\'thumbnail-'+esc(d.videoId)+'-'+i+'.jpg\')">⬇ Download</button></div></div>').join('');
+  const tags=(d.tags||[]).map(t=>'<span class="tag" onclick="copyText(this.textContent)">'+esc(t)+'</span>').join('');
+  return `
+  <div class="card chantop"><div class="tlabel">📺 Channel Details</div>
+    <div class="headflex">
+    ${d.avatar?'<img class="avatar" src="'+esc(d.avatar)+'" onerror="this.remove()">':''}
+    <div style="flex:1;min-width:0"><div class="bigtitle">${esc(d.channel)}</div>
+    <div class="muted">${esc(d.handle||'')}</div>
+    <div class="badges">${badge('sub','🔔','Subscribers',d.subscribers)}${badge('cat','🏷️','Category',d.category||'Not available')}</div>
+    <div class="muted">Channel ID: ${esc(d.channelId||'')}</div>
+    <div class="catnote">${esc(d.categorySource||d.apiNote||'')}</div></div></div>
+    <div class="row"><button class="btn-copy" style="flex:1;padding:10px" data-copy="${esc(d.channel+' ('+(d.handle||d.channelId)+') '+d.channelUrl)}">📋 Channel Copy</button></div></div>
+  <div class="card purple statline"><div class="statrow">
+    ${miniStat('s3','👁️','Views',d.views)}${miniStat('s2','❤️','Likes',d.likes)}${miniStat('s4','💬','Comments',d.comments||'—')}${miniStat('s1','🔔','Subscribers',d.subscribers)}
+    ${miniStat('s5','🕐','Upload Time',d.uploadDateTime||d.uploadDate,true)}${miniStat('s6','⏱️','Duration',d.duration)}${miniStat('s2','🏷️','Category',d.category||'Not available',true)}${miniStat('s3','📅','Upload Date',d.uploadDate,true)}
+  </div></div>
+  <div class="card titlebox"><div class="tlabel">🎬 Video Title</div>
+    <textarea id="edit-title" class="editarea title" data-min="70" readonly>${esc(d.title)}</textarea>
+    <div class="editbtns" style="margin-top:10px">${editBtns('title')}
+    <button class="btn-all" onclick="copyAll()">📋 Copy All</button></div></div>
+  <div class="card green"><h2>📝 Description ${editBtns('description')}</h2>
+    <textarea id="edit-description" class="editarea" data-min="240" readonly placeholder="(No description)">${esc(d.description||'')}</textarea>
+    <div class="hint">Full description shown exactly as written — spacing, blank lines and paragraph gaps preserved. Copy copies it exactly, including your edits.</div></div>
+  <div class="card amber"><h2>🔑 Keyword / Tags ${editBtns('keywords')}</h2>
+    <textarea id="edit-keywords" class="editarea kw" data-min="90" readonly placeholder="(No keywords)">${esc((d.tags||[]).join(', '))}</textarea>
+    <div style="margin-top:9px">${tags}</div>
+    <div class="hint">Copy copies all keywords together with commas (including your edits). Tap a single tag to copy only that tag.</div></div>
+  <div class="card pink"><h2>🖼️ Thumbnail (Full Preview)</h2>
+    ${d.thumbnails&&d.thumbnails[0]?'<img class="thumbhero" src="'+esc(d.thumbnails[0].url)+'" onerror="this.remove()">':''}
+    <div class="thumbs">${th}</div>
+    <div class="hint">Download any size — saved directly to your phone <b>Downloads</b> folder.</div></div>
+  <div class="card blue"><h2>ℹ️ Video Details</h2><div class="kv">
+    ${kv('Title',d.title,d.title)}${kv('Channel',d.channel+' '+(d.handle||''),d.channel)}
+    ${kv('Channel ID',d.channelId,d.channelId)}${kv('Video ID',d.videoId,d.videoId)}
+    ${kv('Video URL',d.url,d.url)}${kv('Upload Time',d.uploadDateTime)}
+    ${kv('Upload (UTC)',d.uploadDateTimeUTC)}
+    ${kv('Video Category',d.category||'Not available')}
+    ${kv('Live?',d.isLive?'Yes / was live':'No')}
+  </div></div>`}
+function channelHTML(d){
+  const kw=(d.channelKeywords||[]);
+  d._orig={chkeywords:kw.join(', ')};
+  const latest=(d.latestVideos||[]).map(v=>'<a href="#" onclick="openLink(\''+esc(v.url)+'\');return false">🎬 '+esc(v.title)+'</a>').join('');
+  const kwtags=kw.map(t=>'<span class="tag" onclick="copyText(this.textContent)">'+esc(t)+'</span>').join('');
+  return `
+  ${d.banner?'<img class="banner" src="'+esc(d.banner)+'" onerror="this.remove()">':''}
+  <div class="card chantop"><div class="tlabel">📺 Channel Details</div><div class="headflex">
+    ${d.avatar?'<img class="avatar" src="'+esc(d.avatar)+'" onerror="this.remove()">':''}
+    <div style="flex:1;min-width:0"><div class="bigtitle">${esc(d.name)}</div>
+    <div class="muted">${esc(d.handle||'')}</div>
+    <div class="badges">${badge('sub','🔔','Subscribers',d.subscribers)}${badge('views','👁️','Total Views',d.totalViews)}${badge('videos','🎬','Videos',d.videoCount)}${badge('cat','🏷️','Category',d.category||'Not available')}${badge('','🌍','Country',d.country)}${badge('','📅','Joined',d.joined)}</div>
+    <div class="catnote">${esc(d.categoryNote||'')}</div></div></div>
+    <div class="row"><button class="btn-all" style="flex:1" onclick="copyAll()">📋 Copy All</button></div>
+    <div class="row">
+    ${d.avatar?'<button class="btn-dl" style="flex:1" onclick="downloadFile(\''+esc(d.avatar)+'\',\'channel-avatar.jpg\')">⬇ Avatar Download</button>':''}
+    ${d.banner?'<button class="btn-dl" style="flex:1" onclick="downloadFile(\''+esc(d.banner)+'\',\'channel-banner.jpg\')">⬇ Banner Download</button>':''}
+    </div></div>
+  <div class="card purple statline"><div class="statrow">
+    ${miniStat('s1','🔔','Subscribers',d.subscribers)}${miniStat('s3','👁️','Total Views',d.totalViews,true)}${miniStat('s4','🎬','Videos',d.videoCount)}${miniStat('s5','📅','Joined',d.joined,true)}
+    ${miniStat('s2','🌍','Country',d.country||'—',true)}${miniStat('s6','🏷️','Category',d.category||'Not available',true)}${miniStat('s3','🔑','Keywords',kw.length?String(kw.length):'—')}${miniStat('s1','💰','Monetized?',/May be/.test(d.monetization)?'Maybe':/Likely not/.test(d.monetization)?'Likely No':'Unknown',true)}
+  </div></div>
+  <div class="card amber"><h2>🔑 Channel Keywords ${editBtns('chkeywords')}</h2>
+    <textarea id="edit-chkeywords" class="editarea kw" data-min="80" readonly placeholder="(No channel keywords found)">${esc(kw.join(', '))}</textarea>
+    <div style="margin-top:9px">${kwtags}</div>
+    <div class="hint">Keywords set inside this channel. Copy copies all together with commas (including your edits). Tap a single keyword to copy only that one.${d.apiUsed?'':' Add an API key in Settings for the exact channel keywords.'}</div></div>
+  <div class="card amber"><h2>💰 Monetization</h2>
+    <div style="font-size:14.5px;font-weight:700;line-height:1.5">${esc(d.monetization)}</div>
+    <div class="hint">${esc((d.monetSignals||[]).join(' • '))} YouTube does not show the real monetization status publicly — this is only an estimate based on public signals.</div></div>
+  <div class="card blue"><h2>ℹ️ Channel Details</h2><div class="kv">
+    ${kv('Channel Name',d.name,d.name)}${kv('Handle',d.handle,d.handle)}
+    ${kv('Channel ID',d.channelId,d.channelId)}${kv('Channel URL',d.url,d.url)}
+    ${kv('Joined',d.joined)}${kv('Country',d.country)}
+    ${kv('Channel Category',d.category||'Not available')}
+  </div><div class="hint">${esc(d.joinedNote||'')}</div></div>
+  ${d.description?'<div class="card green"><h2>📝 Channel Description <button class="btn-copy" data-copy="'+esc(d.description)+'">📋 Copy</button></h2><div style="white-space:pre-wrap;font-size:13.5px;line-height:1.6">'+esc(d.description)+'</div></div>':''}
+  ${latest?'<div class="card pink"><h2>🎬 Latest Videos</h2><div class="latest">'+latest+'</div><div class="hint">Tap a video for its full details.</div></div>':''}`}
+function openLink(l){$('link').value=l;detect();go()}
+function copyAll(){const d=DATA;if(!d)return;
+  if(d.kind==='video')copyText(['Title: '+editedVal('title'),'Channel: '+d.channel+' '+(d.handle||''),
+    'Views: '+d.views,'Likes: '+d.likes,'Comments: '+d.comments,
+    'Upload: '+(d.uploadDateTime||d.uploadDate),'Upload (UTC): '+(d.uploadDateTimeUTC||''),
+    'Duration: '+d.duration,'Video Category: '+(d.category||'Not available'),'URL: '+d.url,'',
+    'Description:',editedVal('description'),'','Keywords: '+editedVal('keywords')].join('\n'));
+  else copyText(['Channel: '+d.name,'Handle: '+(d.handle||''),'Channel ID: '+d.channelId,'URL: '+d.url,
+    'Subscribers: '+d.subscribers,'Total Views: '+d.totalViews,'Videos: '+d.videoCount,
+    'Joined: '+d.joined,'Country: '+d.country,'Channel Category: '+(d.category||'Not available'),
+    'Channel Keywords: '+editedVal('chkeywords'),'Monetization: '+d.monetization].join('\n'))}
+/* ---------- recent history: thin rows, title / channel name only ---------- */
+function loadHist(){try{return JSON.parse(localStorage.getItem('history')||'[]')}catch(e){return[]}}
+function recordHistory(link,d){
+  let h=loadHist().filter(x=>x.link!==link);
+  h.unshift({link,kind:d.kind,label:d.kind==='video'?(d.title||link):(d.name||link),
+    time:new Date().toISOString()});
+  localStorage.setItem('history',JSON.stringify(h.slice(0,200)));
+  renderRecent()}
+function renderRecent(){
+  const h=loadHist().slice(0,5);
+  if(!h.length){$('recent').innerHTML='';return}
+  $('recent').innerHTML='<h2>🕘 Recent</h2>'+h.map((x,i)=>
+    '<button class="histrow" onclick="openHist('+i+')"><span class="ic">'+(x.kind==='video'?'🎬':'📺')+
+    '</span><span class="t">'+esc(x.label)+'</span><span class="x" onclick="event.stopPropagation();delHist('+i+')">✕</span></button>'
+  ).join('')+'<button class="clearhist" onclick="clearHist()">🗑 Clear history</button>'}
+function openHist(i){const x=loadHist()[i];if(x)openLink(x.link)}
+function delHist(i){const h=loadHist();h.splice(i,1);
+  localStorage.setItem('history',JSON.stringify(h));renderRecent()}
+function clearHist(){localStorage.removeItem('history');renderRecent();showToast('🗑 History cleared')}
+/* ---------- settings ---------- */
+function masked(k){return k.length<=8?'••••':k.slice(0,4)+'••••'+k.slice(-4)}
+function keyStatus(){const k=getKey();
+  $('keystatus').textContent=k?('✅ API key saved: '+masked(k)+' — exact category, stats and channel keywords enabled')
+    :'ℹ️ No API key saved — using public data'}
+function toggleSettings(){const s=$('settings');
+  s.style.display=s.style.display==='none'?'block':'none';keyStatus()}
+function saveKey(){const k=$('apikey').value.trim();
+  if(!k){$('keystatus').textContent='Paste the key first';return}
+  setKeyStore(k);$('apikey').value='';
+  $('keystatus').textContent='✅ Key saved: '+masked(k)+' — now tap Test Key'}
+async function testKey(){$('keystatus').textContent='⏳ Testing...';
+  try{const r=await ytAPI('videos',{part:'id',id:'dQw4w9WgXcQ'});
+    $('keystatus').textContent='✅ API key is working — exact category, stats and channel keywords enabled'}
+  catch(e){$('keystatus').textContent='❌ '+e.message}}
+function removeKey(){setKeyStore('');$('apikey').value='';keyStatus()}
+keyStatus();renderRecent();
+const _q=new URLSearchParams(location.search).get('q');
+if(_q){$('link').value=_q;detect();go()}
+</script>
+</body></html>
